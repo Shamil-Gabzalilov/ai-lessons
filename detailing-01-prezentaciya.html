@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>День 1 · ChatGPT и Codex</title>
+<style>
+:root{--bg0:#0F1419;--bg1:#18212B;--surface:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--text:#F3F1EC;--muted:#9BA4AE;--amber:#F2A33A;--amber-soft:rgba(242,163,58,.15);--teal:#3FB8AF;--teal-soft:rgba(63,184,175,.14);--red:#E2685A;--red-soft:rgba(226,104,90,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#070A0D;overflow:hidden}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;flex:0 0 auto;position:relative;background:radial-gradient(1200px 700px at 85% 10%,rgba(242,163,58,.09),transparent 60%),linear-gradient(160deg,var(--bg0),var(--bg1));overflow:hidden}
+.slide{position:absolute;inset:0;padding:100px 140px 120px;display:none;flex-direction:column;justify-content:center}
+.slide.active{display:flex;animation:in .5s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.k{color:var(--amber);font-size:26px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px}
+h1{font-size:112px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h2{font-size:68px;line-height:1.08;font-weight:800;letter-spacing:-.01em;margin-bottom:38px}
+h1 span,h2 span{color:var(--amber)}
+.lead{font-size:36px;line-height:1.4;color:var(--muted);max-width:1500px}
+.lead b{color:var(--text)}
+.mt{margin-top:40px}
+.cols{display:grid;gap:28px;grid-template-columns:repeat(var(--n,2),1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:32px 34px;font-size:30px;line-height:1.38}
+.card h3{font-size:36px;margin-bottom:12px}
+.card .m{color:var(--muted)}
+.card .big-l{font-size:64px;font-weight:800;color:var(--amber);line-height:1;margin-bottom:12px}
+.z1{background:var(--teal-soft)}.z1 h3{color:var(--teal)}
+.z2{background:var(--amber-soft)}.z2 h3{color:var(--amber)}
+.z3{background:var(--red-soft)}.z3 h3{color:var(--red)}
+ul.l{list-style:none;font-size:34px;line-height:1.4}
+ul.l li{padding:13px 0 13px 54px;position:relative;border-bottom:1px solid var(--line)}
+ul.l li:before{content:"";position:absolute;left:8px;top:30px;width:18px;height:18px;border-radius:50%;background:var(--amber)}
+ul.s{margin-left:30px;font-size:29px;line-height:1.5}
+.num{counter-reset:n}
+.num li{counter-increment:n}
+.num li:before{content:counter(n);background:var(--amber-soft);color:var(--amber);width:40px;height:40px;top:18px;left:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.q{background:rgba(0,0,0,.3);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:22px;padding:30px 38px;font-size:30px;line-height:1.45;white-space:pre-wrap}
+.q b{color:var(--amber)}
+.ex{display:inline-block;align-self:flex-start;background:var(--teal);color:#071312;font-weight:800;font-size:24px;letter-spacing:.12em;text-transform:uppercase;border-radius:40px;padding:10px 24px;margin-bottom:26px}
+table{width:100%;border-collapse:collapse;font-size:29px}
+td,th{padding:17px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:25px}
+td:first-child{font-weight:700}
+.tl td:last-child{color:var(--amber);font-weight:800;text-align:right;white-space:nowrap}
+.bad{color:var(--red)}.good{color:var(--teal)}
+.big{font-size:180px;font-weight:800;color:var(--amber);line-height:1}
+#bar{position:absolute;left:0;bottom:0;height:6px;background:var(--amber);transition:width .4s}
+#cnt{position:absolute;right:56px;bottom:34px;font-size:24px;color:var(--muted);font-weight:700}
+#ttl{position:absolute;left:56px;bottom:34px;font-size:24px;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#fs{position:fixed;top:14px;right:14px;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;z-index:5}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+
+<!-- 1 -->
+<section class="slide" data-t="Старт">
+<div class="k">Обучение ИИ · День 1 · около 2 часов</div>
+<h1>ИИ в работе<br><span>детейлинга</span></h1>
+<p class="lead mt">ChatGPT на компьютере и iPhone, голос, фото и первое знакомство с Codex. <b>Каждый блок делаешь руками.</b></p>
+<p class="lead mt" style="font-size:28px">Листать: стрелки на клавиатуре или клик по правой части экрана. Клавиша F: полный экран.</p>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-t="Как проходить">
+<div class="k">Как проходить этот день</div>
+<h2>Слайды слева, <span>ChatGPT справа</span></h2>
+<ul class="l num">
+<li>Открой слайды и ChatGPT рядом на компьютере. Телефон держи под рукой</li>
+<li>Видишь зелёную плашку <b class="good">«Сделай сейчас»</b>: остановись и сделай</li>
+<li>Все промпты есть в шпаргалке: нажал, скопировалось</li>
+<li>Застрял больше 5 минут: <b>скриншот мне в Telegram</b>, разберём или созвонимся</li>
+</ul>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-t="Цель">
+<div class="k">Цель дня</div>
+<h2>К вечеру ты <span>сам</span> решаешь с ИИ<br>настоящую рабочую задачу</h2>
+<table class="tl">
+<tr><td>Что такое ИИ и чего от него ждать</td><td>10 мин</td></tr>
+<tr><td>Настройка ChatGPT, безопасность, резервная копия</td><td>25 мин</td></tr>
+<tr><td>Как ставить задачу и вести диалог</td><td>30 мин</td></tr>
+<tr><td>Голос и фото</td><td>25 мин</td></tr>
+<tr><td>Проверка ответов и знакомство с Codex</td><td>20 мин</td></tr>
+<tr><td>Что отдать ИИ в твоей работе, экзамен, план на 4 дня</td><td>15 мин</td></tr>
+</table>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-t="Что такое ИИ">
+<div class="k">Блок 1 · Что такое ИИ</div>
+<h2>Не справочник.<br><span>Он собирает ответ заново</span></h2>
+<p class="lead">ИИ выучил закономерности из огромного объёма текстов и каждый раз строит ответ по кусочкам. Проверенной карточки с ответом у него нет.<br><br><b>Поэтому он одинаково уверенно пишет и правду, и ошибку.</b> Например, характеристики плёнки или цену, которой нет.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-t="Сравнения">
+<div class="k">Четыре сравнения</div>
+<h2>Какой он помощник</h2>
+<div class="cols">
+<div class="card"><h3>Новый мастер в первый день</h3><span class="m">Руки есть, знаний много. Но не знает твой прайс, клиентов и правила студии, пока не расскажешь.</span></div>
+<div class="card"><h3>Студент на экзамене</h3><span class="m">Ему выгоднее угадать, чем сказать «не знаю». Отсюда уверенные выдумки.</span></div>
+<div class="card"><h3>Неровный уровень</h3><span class="m">В одной задаче силён, в похожей проваливается. Заранее не угадаешь, поэтому проверяем.</span></div>
+<div class="card"><h3>Любит поддакивать</h3><span class="m">Склонен соглашаться с тобой. Нужна честная оценка, значит прямо проси спорить.</span></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-t="Память">
+<div class="k">Что он помнит</div>
+<h2>Три уровня памяти</h2>
+<div class="cols" style="--n:3">
+<div class="card"><h3>Образование</h3><span class="m">Знания до определённой даты. Свежих законов, цен и новинок может не знать.</span></div>
+<div class="card"><h3>Рабочий стол</h3><span class="m">Текущий чат. Всё, что ты в нём написал. Новый чат начинается с чистого листа.</span></div>
+<div class="card"><h3>Блокнот</h3><span class="m">Память между чатами: отдельные факты о тебе. Можно посмотреть и поправить.</span></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-t="Правило">
+<div class="k">Главное правило</div>
+<h2>Не верить и не бояться</h2>
+<ul class="l num">
+<li><b>Поставь задачу,</b> как мастеру по заказ-наряду</li>
+<li><b>Посмотри</b> на результат</li>
+<li><b>Уточни,</b> что не так</li>
+<li><b>Проверь</b> там, где ошибка дорого стоит: цены, законы, гарантия, обещания клиенту</li>
+</ul>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-t="Где ChatGPT">
+<div class="k">Блок 2 · ChatGPT на Windows и iPhone</div>
+<h2>Что нужно на старте</h2>
+<table>
+<tr><th>Действие</th><th>Где</th></tr>
+<tr><td>Компьютер</td><td>Сайт chatgpt.com или приложение ChatGPT из Microsoft Store</td></tr>
+<tr><td>iPhone</td><td>Приложение ChatGPT в App Store, издатель OpenAI. Тот же аккаунт</td></tr>
+<tr><td>Новый чат</td><td>Кнопка вверху слева. Одна задача = один чат</td></tr>
+<tr><td>Файл или фото</td><td>«+» у поля ввода</td></tr>
+<tr><td>Новая строка</td><td>Shift + Enter</td></tr>
+<tr><td>Остановить ответ</td><td>Квадратик на месте кнопки отправки</td></tr>
+</table>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-t="О себе">
+<span class="ex">Сделай сейчас · 8 минут</span>
+<h2>Пусть ИИ сам расспросит о тебе</h2>
+<p class="lead" style="margin-bottom:26px">Скопируй промпт из шпаргалки. Отвечай голосом или текстом. Готовый текст вставь в Настройки → Персонализация → Пользовательские инструкции.</p>
+<div class="q">Помоги составить инструкции о себе, которые я вставлю в настройки. Ты будешь учитывать их в каждом чате.
+<b>Задавай вопросы строго по одному</b> и жди моего ответа. Не больше 8 вопросов.
+Узнай: чем я занимаюсь, какие задачи буду тебе давать, каким языком и тоном отвечать, какой длины ответы мне удобны, что делать, если данных не хватает, чего не делать никогда.
+Потом собери текст инструкций до 1000 знаков от первого лица. Покажи и спроси, что поправить.</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-t="Настройки">
+<div class="k">Что есть в настройках</div>
+<h2>Пройди по разделам руками</h2>
+<div class="cols" style="--n:3">
+<div class="card"><h3>Персонализация</h3><span class="m">Инструкции о себе, стиль ответов</span></div>
+<div class="card"><h3>Память</h3><span class="m">Что ИИ запомнил о тебе: посмотреть и поправить</span></div>
+<div class="card"><h3>Голос</h3><span class="m">Выбор голоса для голосового режима</span></div>
+<div class="card"><h3>Внешний вид</h3><span class="m">Тёмная или светлая тема</span></div>
+<div class="card"><h3>Подписка</h3><span class="m">У тебя Plus: больше лимитов, картинки, Codex</span></div>
+<div class="card z3"><h3>Управление данными</h3><span class="m">Обучение на твоих чатах, удаление истории</span></div>
+</div>
+<p class="lead mt">Кнопки иногда переезжают. Не нашёл, <b>ищи по смыслу</b>, а не по слайду.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-t="Безопасность">
+<span class="ex">Сделай сейчас · 4 минуты</span>
+<h2>Четыре вещи проверить сразу</h2>
+<ul class="l num">
+<li><b>Выключи</b> «Улучшать модель для всех» в Управлении данными: твои чаты не пойдут на обучение</li>
+<li><b>Память:</b> найди и посмотри, что ИИ о тебе запомнил. Неточное поправь: скажи в чате «запомни, что…»</li>
+<li><b>Временный чат:</b> кнопка вверху, такой чат не сохраняется в истории</li>
+<li><b>Не ставь</b> лайк или дизлайк в чатах с рабочими данными: оценка может отправить чат на анализ</li>
+</ul>
+<p class="lead mt">Сервис официально не работает в России, аккаунт могут ограничить. <b>Поэтому дальше делаем резервную копию.</b></p>
+</section>
+
+<!-- 11b -->
+<section class="slide" data-t="Резервная копия">
+<span class="ex">Сделай сейчас · 5 минут</span>
+<h2>Резервная копия <span>на компьютере</span></h2>
+<ul class="l num">
+<li><b>Запроси архив:</b> Настройки → Управление данными → Экспорт данных → Подтвердить</li>
+<li><b>Скачай сразу,</b> как придёт письмо: ссылка живёт 24 часа. Письмо может идти до нескольких дней</li>
+<li><b>Сохрани</b> архив в папку «ChatGPT-архив» и копию на флешку или в облако. Внутри файл index.html (или chat.html): открывается в браузере, там все чаты</li>
+<li><b>Инструкции о себе и память</b> скопируй в файл «Обо мне» в той же папке. Новый аккаунт настроишь за минуту</li>
+</ul>
+<p class="lead mt">Повторяй <b>раз в две недели.</b> Заблокируют аккаунт, скачать будет уже нечего. Важный результат (прайс, скрипт, шаблон) сразу сохраняй в файл.</p>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-t="Красная зона">
+<div class="k">Что нельзя отправлять</div>
+<h2>Красная зона</h2>
+<div class="cols">
+<div class="card z3"><ul class="s"><li>Имена и телефоны клиентов, переписки целиком</li><li>Госномера и VIN на фото, лица людей</li><li>Закупочные цены, маржа, условия поставщиков</li><li>Данные и зарплаты сотрудников</li><li>Пароли от Авито, CRM, банка</li></ul></div>
+<div class="card"><h3>Простая проверка</h3><span class="m">Отдал бы это незнакомому человеку с улицы?</span><br><br><b>Нет, значит и в ИИ нет.</b> Обрежь номер на фото, убери имя и телефон из вопроса клиента.</div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-t="Промпт">
+<div class="k">Блок 3 · Что такое промпт</div>
+<h2>Промпт это <span>заказ-наряд</span> для ИИ</h2>
+<p class="lead">Мастер без заказ-наряда сделает «как обычно». Не сказал, что клиенту нужна только передняя часть, он посчитает полную оклейку.<br><br><b>С ИИ ровно так же.</b> Всё, чего ты не сказал, он возьмёт «в среднем по интернету», а не по твоей студии.</p>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-t="Пять частей">
+<div class="k">Из чего состоит хороший промпт</div>
+<h2>Пять частей</h2>
+<div class="cols" style="--n:5">
+<div class="card"><div class="big-l">Р</div><h3>Роль</h3><span class="m">Кем ИИ быть: «ты администратор детейлинг-студии»</span></div>
+<div class="card"><div class="big-l">К</div><h3>Контекст</h3><span class="m">Ситуация, цифры, кто клиент</span></div>
+<div class="card"><div class="big-l">З</div><h3>Задача</h3><span class="m">Какой результат нужен</span></div>
+<div class="card"><div class="big-l">Ф</div><h3>Формат</h3><span class="m">Сообщение, таблица, сколько строк</span></div>
+<div class="card"><div class="big-l">О</div><h3>Ограничения</h3><span class="m">Чего не делать, что не обещать</span></div>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-t="Минимум">
+<div class="k">Не всегда нужны все пять</div>
+<h2>Минимум на каждый день:<br><span>роль, задача, формат</span></h2>
+<div class="q"><b>Роль:</b> ты маркетолог детейлинг-студии.
+<b>Задача:</b> напиши пост «до и после» про химчистку салона после зимы.
+<b>Формат:</b> 6-8 строк, живым языком, в конце призыв записаться.</div>
+<p class="lead mt">Контекст и ограничения добавляем, когда текст уходит <b>клиенту</b> или касается <b>денег и гарантии</b>.</p>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-t="Полный промпт">
+<div class="k">Все пять частей на живой задаче</div>
+<h2>Так выглядит рабочий промпт</h2>
+<div class="q"><b>Роль:</b> ты опытный администратор детейлинг-студии.
+<b>Контекст:</b> клиент через неделю после оклейки капота полиуретановой плёнкой пишет, что появились пузыри у кромки. Он раздражён.
+<b>Задача:</b> ответ, после которого клиент спокойно приедет на осмотр.
+<b>Формат:</b> сообщение в мессенджер, до 6 строк.
+<b>Ограничения:</b> не обещай бесплатную переклейку до осмотра, не спорь, без канцелярита.</div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-t="Выручалка">
+<div class="k">Строка, которая выручает всегда</div>
+<h2>Пусть ИИ спросит первым</h2>
+<div class="q">Сначала задай мне уточняющие вопросы, без которых задачу точно не решить. Отвечай по сути только после моих ответов.</div>
+<p class="lead mt">Не знаешь, что писать в контекст? Добавь эту строку в конец. <b>ИИ сам вытянет из тебя нужное.</b></p>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-t="Упражнение">
+<span class="ex">Сделай сейчас · 12 минут</span>
+<h2>Ответ клиенту за три хода</h2>
+<p class="lead" style="margin-bottom:20px">Клиент пишет: «Сколько стоит оклеить капот?»</p>
+<ul class="l num">
+<li>Как на бегу: «Ответь клиенту, сколько стоит оклеить капот». Посмотри, что ИИ придумал сам</li>
+<li>Тот же запрос по пяти частям: какая студия, какая плёнка, твоя вилка цен, от чего зависит цена, куда вести клиента (на осмотр, на звонок). Сравни</li>
+<li>Доведи в том же чате: «Что клиент может понять не так?», «Сделай короче, для Авито»</li>
+</ul>
+<p class="lead mt">Вывод: <b>ИИ не знает твоих цен и правил, пока ты не скажешь.</b> Ровно как новый администратор.</p>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-t="Доводка">
+<div class="k">Фразы для доводки</div>
+<h2>Не переписывай промпт.<br><span>Поправь одной фразой</span></h2>
+<div class="cols">
+<div class="card">«В два раза короче, смысл сохрани»</div>
+<div class="card">«Теплее, как будто пишет живой человек»</div>
+<div class="card">«Дай два варианта: для нового и для постоянного клиента»</div>
+<div class="card">«Это не то. Я имел в виду…»</div>
+</div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-t="Диалог">
+<span class="ex">Сделай сейчас · 8 минут</span>
+<h2>Два приёма диалога</h2>
+<div class="cols">
+<div class="card"><h3>Заставь ИИ спросить</h3><span class="m">Дай неполную задачу, например «придумай акцию на декабрь», и добавь: «До ответа задай 3 вопроса, без которых не решить».</span></div>
+<div class="card"><h3>Адвокат дьявола</h3><span class="m">Опиши свою идею, например «химчистка в подарок к полной оклейке», и спроси «как тебе?». Увидишь вежливое одобрение. Потом: «Не соглашайся по умолчанию. Найди 5 мест, где мы потеряем деньги».</span></div>
+</div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-t="Перерыв">
+<div class="k">Половина пути</div>
+<div class="big">5</div>
+<h2 style="margin-top:20px">минут перерыв</h2>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-t="Голос">
+<div class="k">Блок 4 · Голос</div>
+<h2>Говорить в три раза быстрее,<br><span>чем печатать</span></h2>
+<div class="cols">
+<div class="card"><h3>Диктовка</h3><span class="m">Говоришь, речь превращается в текст. Проверяешь, правишь, отправляешь. ИИ отвечает текстом.</span></div>
+<div class="card"><h3>Голосовой режим</h3><span class="m">Разговор вслух в обе стороны, как по телефону. Удобно за рулём и в боксе, когда руки заняты.</span></div>
+</div>
+<p class="lead mt">Голосом ты рассказываешь ситуацию так, как рассказал бы мастеру. <b>Контекста становится в разы больше.</b></p>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-t="Где голос">
+<span class="ex">Сделай сейчас · попробуй каждый способ</span>
+<h2>Где какой голос</h2>
+<table>
+<tr><th>Где</th><th>Как</th></tr>
+<tr><td>iPhone, ChatGPT</td><td>Значок микрофона: диктовка. Значок звуковой волны рядом: голосовой режим</td></tr>
+<tr><td>iPhone, любая программа</td><td>Микрофон на клавиатуре iPhone</td></tr>
+<tr><td>Windows, любое поле</td><td>Клавиши Win + H: голосовой ввод Windows</td></tr>
+<tr><td>Компьютер, ChatGPT</td><td>Кнопка голосового режима у поля ввода</td></tr>
+</table>
+<p class="lead mt">Перед отправкой проверь расшифровку: <b>PPF, полиуретан, керамика, названия плёнок</b> часто распознаются с ошибками.</p>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-t="Выгруз">
+<span class="ex">Сделай сейчас · 6 минут</span>
+<h2>Голосовой выгруз</h2>
+<p class="lead" style="margin-bottom:26px">С телефона, голосом, 60 секунд: реальная рабочая проблема как есть, не подбирая слов. Например, мастер срывает сроки или клиенты не доходят после звонка. В конце скажи:</p>
+<div class="q">Не отвечай сразу. Повтори коротко, как ты понял мою цель. Раздели: факты, предположения, чего не хватает. Потом задай до трёх вопросов.</div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-t="Собери промпт">
+<span class="ex">Сделай сейчас · 4 минуты</span>
+<h2>Формулу можно не писать.<br><span>Наговори</span></h2>
+<div class="q">Сейчас я голосом расскажу задачу как получится. Собери из неё промпт по пяти частям: роль, контекст, задача, формат, ограничения. Если чего-то не хватает, спроси. Покажи промпт и не выполняй, пока я не скажу.</div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-t="Фото">
+<span class="ex">Сделай сейчас · 10 минут</span>
+<h2>Фото: из игрушки <span>в работу</span></h2>
+<div class="cols">
+<div class="card"><h3>Приёмка машины</h3><span class="m">Сфотографируй машину (номер обрежь) и попроси: «Опиши видимое состояние кузова по зонам: сколы, царапины, вмятины. Сделай чек-лист приёмки. Пиши только то, что видно на фото, сомнительное пометь».</span></div>
+<div class="card"><h3>Визуализация для клиента</h3><span class="m">«Покажи эту машину в матовой серой плёнке». Помогает клиенту выбрать цвет. Подписывай: <b>«визуализация, итог может отличаться»</b>. Как фото своей работы не выдавай.</span></div>
+</div>
+<p class="lead mt">ИИ на фото ошибается: мелкий скол может не заметить, блик принять за царапину. <b>Чек-лист от ИИ сверяй глазами.</b></p>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-t="Поймай ошибку">
+<span class="ex">Сделай сейчас · 8 минут</span>
+<h2>Поймай ИИ на ошибке</h2>
+<ul class="l num">
+<li>Спроси: «Какое светопропускание передних стёкол разрешено в России и какой сейчас штраф за тонировку?»</li>
+<li>Сверь с первоисточником: техрегламент ТР ТС 018/2011 (пункт 4.3 приложения 8) и КоАП, статья 12.5, часть 3.1. Ищи на consultant.ru</li>
+<li>Попроси: «Раздели ответ: в чём уверен, что предполагаешь, что мне проверить самому»</li>
+</ul>
+<p class="lead mt">Вывод: <b>уверенный тон ничего не гарантирует.</b> То, что ты обещаешь клиенту про закон и гарантию, проверяй по первоисточнику.</p>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-t="Codex">
+<div class="k">Блок 5 · Codex</div>
+<h2>Codex <span>не болтает, а делает</span></h2>
+<div class="cols">
+<div class="card"><h3>ChatGPT</h3><span class="m">Пишет текст в чат. Ты копируешь и используешь.</span></div>
+<div class="card"><h3>Codex</h3><span class="m">Сам создаёт файлы на твоём компьютере: калькулятор, таблицу, простую страницу. Ты говоришь словами, что нужно, он собирает и показывает.</span></div>
+</div>
+<p class="lead mt">Сегодня только знакомство: один маленький инструмент. <b>Программировать не нужно.</b></p>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-t="Установка Codex">
+<span class="ex">Сделай сейчас · 5 минут</span>
+<h2>Установка и одно правило</h2>
+<ul class="l num">
+<li>Microsoft Store → найди <b>Codex</b>, издатель OpenAI → Установить</li>
+<li>Войди тем же аккаунтом, что в ChatGPT</li>
+<li>Создай на рабочем столе пустую папку <b>Codex-проба</b> и открой в Codex только её</li>
+<li>Codex просит разрешение что-то запустить и ты не понимаешь что: <b>отклони и пришли мне скриншот</b></li>
+</ul>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-t="Калькулятор">
+<span class="ex">Сделай сейчас · 10 минут</span>
+<h2>Твой первый инструмент</h2>
+<div class="q">Сделай в этой папке один файл calculator.html: калькулятор стоимости услуг детейлинг-студии.
+Услуги: оклейка плёнкой (капот, бампер, фары, вся машина), тонировка задней полусферы, химчистка салона, полировка кузова.
+Класс машины: малый, средний, бизнес, внедорожник. Цена умножается на коэффициент класса.
+<b>Цены поставь условные</b>, я заменю на свои. Внизу итог и кнопка «Скопировать для клиента».
+Всё на русском, без интернета. Когда закончишь, скажи, как открыть файл.</div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-t="Три зоны">
+<div class="k">Блок 6 · Что отдать ИИ</div>
+<h2>Три зоны</h2>
+<div class="cols" style="--n:3">
+<div class="card z1"><h3>Отдавай смело</h3><ul class="s"><li>Ответы на типовые вопросы</li><li>Описания услуг, посты</li><li>Ответы на отзывы</li><li>Поручения мастерам</li><li>Чек-листы приёмки и выдачи</li></ul></div>
+<div class="card z2"><h3>Отдавай и проверяй</h3><ul class="s"><li>Цены и расчёты</li><li>Свойства плёнок и химии</li><li>Законы: тонировка</li><li>Условия гарантии</li></ul></div>
+<div class="card z3"><h3>Не отдавай</h3><ul class="s"><li>Решения по спорам с клиентом</li><li>Красную зону данных</li><li>Финальную цену без проверки</li></ul></div>
+</div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-t="Карта">
+<div class="k">Твоя карта делегирования</div>
+<h2>Четыре колонки</h2>
+<table>
+<tr><th>Задача</th><th>Как часто</th><th>Цена ошибки</th><th>Что отдать ИИ</th></tr>
+<tr><td>Ответы в мессенджере и на Авито</td><td>Каждый день</td><td>Низкая</td><td>Черновик ответа, цены вставляю сам</td></tr>
+<tr><td>Посты «до и после»</td><td>2-3 раза в неделю</td><td>Низкая</td><td>Текст по моим фото</td></tr>
+<tr><td>Жалоба клиента</td><td>Раз в месяц</td><td>Высокая</td><td>Варианты ответа, решение моё</td></tr>
+</table>
+<p class="lead mt">Думай и про задачи <b>сотрудников</b>: администратор, мастера. Начинаем с того, что <b>повторяется, отнимает время и легко проверяется.</b></p>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-t="Интервью">
+<span class="ex">Сделай сейчас · 8 минут</span>
+<h2>ИИ берёт у тебя интервью</h2>
+<div class="q">Помоги понять, какие задачи в моей работе отдать ИИ. Я руководитель детейлинг-студии: оклейка плёнкой, бронеплёнка, тонировка, химчистка, полировка.
+Задавай вопросы по одному: как проходит моя неделя, что повторяется, что отнимает время, что делают администратор и мастера.
+Потом дай таблицу: задача, как часто, цена ошибки, что может сделать ИИ, что проверяю я. Отметь три задачи, с которых начать.</div>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-t="Экзамен">
+<span class="ex">Экзамен · 5 минут</span>
+<h2>Новая задача. Без подсказок</h2>
+<ul class="l num">
+<li>Открой новый чат</li>
+<li>Объясни цель и контекст, словами или голосом</li>
+<li>Уточни ответ до рабочего</li>
+<li>Скажи себе, что в нём надо проверить</li>
+</ul>
+<p class="lead mt">Готово? <b>Пришли мне в Telegram отчёт за день 1</b> по шаблону из шпаргалки.</p>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-t="4 дня">
+<div class="k">Следующие четыре дня</div>
+<h2>Одно правило, четыре задачи, <span>отчёт каждый вечер</span></h2>
+<div class="q">Если задача займёт больше 10 минут текста или анализа, <b>сначала открываю ИИ.</b></div>
+<div class="cols mt" style="--n:4">
+<div class="card"><h3>День 1</h3><span class="m">Три настоящих вопроса клиентов: ответы по формуле</span></div>
+<div class="card"><h3>День 2</h3><span class="m">Голосом: проблема → план. И поручение сотруднику</span></div>
+<div class="card"><h3>День 3</h3><span class="m">Фото машины на приёмке → описание и чек-лист</span></div>
+<div class="card"><h3>День 4</h3><span class="m">Codex: калькулятор с твоими ценами. Проверить 3 расчёта</span></div>
+</div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-t="Итог">
+<div class="k">Главное за сегодня</div>
+<h2>Три мысли</h2>
+<div class="cols" style="--n:3">
+<div class="card"><h3>Промпт это заказ-наряд</h3><span class="m">Роль, контекст, задача, формат, ограничения. Минимум: роль, задача, формат.</span></div>
+<div class="card"><h3>Диалог, не запрос</h3><span class="m">Первый ответ черновик. Уточняй, проси вопросы, проси спорить. Можно голосом.</span></div>
+<div class="card"><h3>Черновик ему, решение тебе</h3><span class="m">Проверяем цены, законы и всё, что обещаем клиенту.</span></div>
+</div>
+</section>
+
+<div id="ttl"></div><div id="cnt"></div><div id="bar"></div>
+</div></div>
+<button id="fs" title="Полный экран (F)">⛶</button>
+<script>
+var S=[].slice.call(document.querySelectorAll('.slide')),i=0,st=document.getElementById('stage');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('active',j===i)});
+document.getElementById('cnt').textContent=(i+1)+' / '+S.length;document.getElementById('ttl').textContent=S[i].dataset.t||'';
+document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+addEventListener('keydown',function(e){var k=e.key;
+if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(i+1)}
+else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(i-1)}
+else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F'||k==='а'||k==='А')fs()});
+document.getElementById('vp').addEventListener('click',function(e){go(e.clientX<innerWidth/3?i-1:i+1)});
+document.getElementById('fs').addEventListener('click',fs);
+var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX});
+addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?i+1:i-1);tx=null});
+addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+</body>
+</html>

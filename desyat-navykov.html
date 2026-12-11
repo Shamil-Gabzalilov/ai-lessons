@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 навыков работы с ИИ</title>
+<style>
+:root{--bg0:#0F1419;--bg1:#18212B;--surface:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--text:#F3F1EC;--muted:#9BA4AE;--amber:#F2A33A;--amber-soft:rgba(242,163,58,.15);--teal:#3FB8AF;--teal-soft:rgba(63,184,175,.14);--red:#E2685A;--red-soft:rgba(226,104,90,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#070A0D;overflow:hidden}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;flex:0 0 auto;position:relative;background:radial-gradient(1200px 700px at 85% 10%,rgba(242,163,58,.09),transparent 60%),linear-gradient(160deg,var(--bg0),var(--bg1));overflow:hidden}
+.slide{position:absolute;inset:0;padding:100px 140px 120px;display:none;flex-direction:column;justify-content:center}
+.slide.active{display:flex;animation:in .5s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.k{color:var(--amber);font-size:26px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px}
+h1{font-size:112px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h2{font-size:68px;line-height:1.08;font-weight:800;letter-spacing:-.01em;margin-bottom:38px}
+h1 span,h2 span{color:var(--amber)}
+.lead{font-size:36px;line-height:1.4;color:var(--muted);max-width:1500px}
+.lead b{color:var(--text)}
+.mt{margin-top:36px}
+.cols{display:grid;gap:28px;grid-template-columns:repeat(var(--n,2),1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:30px 34px;font-size:30px;line-height:1.4}
+.card h3{font-size:34px;margin-bottom:12px}
+.card .m{color:var(--muted)}
+.card ul{margin-left:28px}.card li{margin:6px 0}
+.big-l{font-size:64px;font-weight:800;color:var(--amber);line-height:1;margin-bottom:12px}
+.z1{background:var(--teal-soft)}.z1 h3{color:var(--teal)}
+.z2{background:var(--amber-soft)}.z2 h3{color:var(--amber)}
+.z3{background:var(--red-soft)}.z3 h3{color:var(--red)}
+.q{background:rgba(0,0,0,.3);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:22px;padding:26px 36px;font-size:30px;line-height:1.45}
+.q b{color:var(--amber)}
+.hab{display:flex;align-items:center;gap:30px;margin-bottom:34px}
+.hab .n{flex:0 0 120px;height:120px;border-radius:30px;background:var(--amber-soft);color:var(--amber);font-size:72px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hab h2{margin:0}
+.grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.grid10 .card{font-size:27px;padding:24px 26px}
+.grid10 .card b{display:block;color:var(--amber);font-size:44px;line-height:1;margin-bottom:8px}
+#bar{position:absolute;left:0;bottom:0;height:6px;background:var(--amber);transition:width .4s}
+#cnt{position:absolute;right:56px;bottom:34px;font-size:24px;color:var(--muted);font-weight:700}
+#ttl{position:absolute;left:56px;bottom:34px;font-size:24px;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#fs{position:fixed;top:14px;right:14px;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;z-index:5}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+<!-- 1 -->
+<section class="slide" data-t="Старт">
+<div class="k">Обучение ИИ · Карта роста</div>
+<h1>10 навыков<br><span>сильного пользователя ИИ</span></h1>
+<p class="lead mt">Одна и та же модель, один тариф, а результат у людей разный. Разница в привычках.<br><b>Пересказ видео Ернура Абайлдаева «Как пользоваться Claude и ChatGPT лучше 99% людей».</b></p>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-t="Что изменилось">
+<div class="k">За два года</div>
+<h2>ИИ уже не просто <span>отвечает на вопросы</span></h2>
+<div class="cols" style="--n:5">
+<div class="card"><div class="big-l">1</div><h3>Думает</h3><span class="m">Сначала строит план. Ставь цель, а не каждый шаг</span></div>
+<div class="card"><div class="big-l">2</div><h3>Берёт больше</h3><span class="m">Размер задач удваивается примерно каждые 7 месяцев</span></div>
+<div class="card"><div class="big-l">3</div><h3>Делает</h3><span class="m">Документы, таблицы, почта, а не только текст в чате</span></div>
+<div class="card"><div class="big-l">4</div><h3>Помнит</h3><span class="m">Знает тебя между чатами</span></div>
+<div class="card"><div class="big-l">5</div><h3>Делится</h3><span class="m">Сам раздаёт части задачи помощникам</span></div>
+</div>
+<p class="lead mt">А почти <b>половина</b> сообщений в ChatGPT до сих пор просто вопросы и просьбы о совете.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-t="Три уровня">
+<div class="k">Три уровня работы с ИИ</div>
+<h2>Переход зависит <span>от привычек, а не от тарифа</span></h2>
+<div class="cols" style="--n:3">
+<div class="card"><div class="big-l">1</div><h3>Помощник</h3><span class="m">Задал вопрос, скопировал кусок. Всё делаешь сам. Здесь большинство</span></div>
+<div class="card z2"><div class="big-l">2</div><h3>Делегирование</h3><span class="m">Поручаешь целую задачу и направляешь по ходу</span></div>
+<div class="card z1"><div class="big-l">3</div><h3>Автономия</h3><span class="m">Несколько задач идут сами, рутина по расписанию. От тебя старт и приёмка</span></div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-t="Навык 1">
+<div class="hab"><div class="n">1</div><h2>Говори, <span>а не печатай</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Как</h3><ul><li>3-4 минуты голосом, как вводишь в курс коллегу</li><li>Три вещи: <b>суть</b>, <b>чего не делать</b>, <b>как выглядит результат</b></li><li>Третье забывают чаще всего</li></ul></div>
+<div class="card z2"><h3>На стройке</h3><span class="m">Наговорить, что случилось на объекте, и получить план разговора с подрядчиком</span></div>
+</div>
+<div class="q mt">В конце: <b>«Задай мне все вопросы, которые нужны. Сначала покажи план».</b></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-t="Навык 2">
+<div class="hab"><div class="n">2</div><h2>Показывай, <span>а не объясняй</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Как</h3><ul><li>2-3 своих удачных образца вместо описания стиля</li><li>В образце сотни решений, которые словами не опишешь</li><li><b>Обратный разбор:</b> чужую сильную работу разобрать на части и взять как инструкцию</li></ul></div>
+<div class="card z2"><h3>На стройке</h3><span class="m">Три письма заказчику, после которых всё согласовали: «Напиши новое в таком же стиле»</span></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-t="Навык 3">
+<div class="hab"><div class="n">3</div><h2>Правки <span>в правила</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Как</h3><ul><li>Поправил ИИ, сохрани, чтобы не объяснять второй раз</li><li>Куда: инструкции о себе, проект, память</li><li>«Не выдумывай цифры и нормы, которых я не давал»</li></ul></div>
+<div class="card z2"><h3>Через пару недель</h3><span class="m">Та же задача с каждым разом получается лучше, без повторных объяснений</span></div>
+</div>
+<div class="q mt">В конце работы: <b>«Запомни мои сегодняшние правки и в каком виде мне нужен результат».</b></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-t="Навык 4">
+<div class="hab"><div class="n">4</div><h2>Каждой сфере <span>своё пространство</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Как</h3><ul><li>Не сваливать всё в один поток, иначе правила смешаются</li><li>Проекты в Claude и ChatGPT: свои инструкции, образцы, ошибки</li><li>Главная инструкция короткая, подробности отдельными файлами</li></ul></div>
+<div class="card z2"><h3>На стройке</h3><span class="m">Проекты «Переписка с заказчиками», «Совещания и протоколы», «Тендеры»</span></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-t="Навык 5">
+<div class="hab"><div class="n">5</div><h2>Держи диалоги <span>короткими</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Почему</h3><span class="m">Исследователи Chroma (2025) проверили 18 моделей: чем длиннее чат, тем чаще ИИ теряет детали и ошибается</span></div>
+<div class="card z2"><h3>Правило</h3><b>Одна задача, один чат.</b><br><span class="m">Затянулось? Выжимку в новый чат</span></div>
+</div>
+<div class="q mt"><b>«Сделай выжимку: к чему мы пришли и что осталось доделать».</b> Вставить первым сообщением в новый чат.</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-t="Навык 6">
+<div class="hab"><div class="n">6</div><h2>Повторяющееся <span>в навыки</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Что это</h3><span class="m">Навык (скилл) это файл-регламент, который ИИ сам берёт под регулярную задачу. Например, протокол по твоему стандарту</span><br><br><b class="bad" style="color:var(--red)">Не скачивай чужие пачки:</b> <span class="m">там гора общих слов</span></div>
+<div class="card z2"><h3>Как правильно</h3><ul><li>Сделай задачу без навыка</li><li>Посмотри, где ИИ спотыкается</li><li>Напиши инструкцию только про эти места</li><li>Проверь, убери лишнее</li></ul></div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-t="Навык 7">
+<div class="hab"><div class="n">7</div><h2>Тест <span>на самопроверку</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Не работает</h3><span class="m">«Перепроверь всё дважды»</span><br><br><h3 style="color:var(--teal)">Работает</h3><span class="m">Конкретная проверка, которую можно пройти или провалить. По словам создателя Claude Code, качество растёт в 2-3 раза</span></div>
+<div class="card z2"><h3>На стройке</h3><ul><li>Итог сметы сходится с суммой по разделам</li><li>Каждая дата в графике как в договоре</li><li>У каждой нормы номер документа, иначе пометка ПРОВЕРИТЬ</li></ul></div>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-t="Навык 8">
+<div class="hab"><div class="n">8</div><h2>Параллельные <span>потоки</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Как</h3><span class="m">ИИ делит большую задачу на части и делает их одновременно, а не по очереди</span><br><br><span class="m">Тогда упираешься не во время, а в лимит тарифа. <b style="color:var(--text)">Тариф считай как мощность:</b> стоят ли сэкономленные часы разницы в цене?</span></div>
+<div class="card z2"><h3>На стройке</h3><span class="m">Сравнить 5 поставщиков оборудования: 5 потоков, каждый изучает одного, в конце сводная таблица</span></div>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-t="Навык 9">
+<div class="hab"><div class="n">9</div><h2>Рутина <span>по расписанию</span></h2></div>
+<div class="cols">
+<div class="card"><h3>Как</h3><span class="m">Один раз задал время и инструкцию, дальше ИИ делает сам. Лучше всего работает, когда навыки 1-7 уже освоены</span></div>
+<div class="card z2"><h3>На стройке</h3><ul><li>Каждое утро сводка новостей по нормам и рынку АЗС</li><li>Каждый понедельник план недели из твоих заметок</li></ul></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-t="Навык 10">
+<div class="hab"><div class="n">10</div><h2>Вкус <span>и насмотренность</span></h2></div>
+<p class="lead">У всех одни и те же модели, поэтому результаты становятся похожими. <b>ИИ даёт крепкий средний уровень.</b></p>
+<div class="q mt">Отличить средний вариант от сильного и дожать <b>это работа руководителя.</b> Этот фильтр ИИ не заменит.</div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-t="С чего начать">
+<div class="k">Не всё сразу</div>
+<h2>С чего начать: <span>три шага</span></h2>
+<div class="cols" style="--n:3">
+<div class="card"><div class="big-l">1</div><h3>Один проект</h3><span class="m">Под сферу, которая забирает больше всего времени. Туда лучшие образцы и правила</span></div>
+<div class="card"><div class="big-l">2</div><h3>Одна задача целиком</h3><span class="m">Еженедельную задачу пройти с ИИ от начала до конца. В конце упаковать опыт в инструкцию</span></div>
+<div class="card"><div class="big-l">3</div><h3>Крупнее и с тестом</h3><span class="m">Следующую задачу больше, с самопроверкой. Запустил и занимайся другим</span></div>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-t="Что можно сейчас">
+<div class="k">Для тебя сейчас</div>
+<h2>Что можно <span>уже завтра</span></h2>
+<div class="grid10">
+<div class="card z1"><b>1</b>Голос</div>
+<div class="card z1"><b>2</b>Образцы</div>
+<div class="card z1"><b>3</b>Правки в правила</div>
+<div class="card"><b>4</b>Проекты</div>
+<div class="card z1"><b>5</b>Короткие чаты</div>
+<div class="card"><b>6</b>Навыки</div>
+<div class="card z1"><b>7</b>Самопроверка</div>
+<div class="card"><b>8</b>Потоки</div>
+<div class="card"><b>9</b>Расписание</div>
+<div class="card z1"><b>10</b>Вкус</div>
+</div>
+<p class="lead mt"><b style="color:var(--teal)">Зелёные</b> работают в бесплатной версии сразу. Остальные позже, когда будет нужна мощность.<br><b>Какие два навыка берёшь на эту неделю?</b></p>
+</section>
+
+<div id="ttl"></div><div id="cnt"></div><div id="bar"></div>
+</div></div>
+<button id="fs" title="Полный экран (F)">⛶</button>
+<script>
+var S=[].slice.call(document.querySelectorAll('.slide')),i=0,st=document.getElementById('stage');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('active',j===i)});
+document.getElementById('cnt').textContent=(i+1)+' / '+S.length;document.getElementById('ttl').textContent=S[i].dataset.t||'';
+document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+addEventListener('keydown',function(e){var k=e.key;
+if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(i+1)}
+else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(i-1)}
+else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F'||k==='а'||k==='А')fs()});
+document.getElementById('vp').addEventListener('click',function(e){go(e.clientX<innerWidth/3?i-1:i+1)});
+document.getElementById('fs').addEventListener('click',fs);
+var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX});
+addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?i+1:i-1);tx=null});
+addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+</body>
+</html>
